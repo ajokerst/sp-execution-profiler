@@ -1,0 +1,25 @@
+# logs, transcripts, smoke test results
+*.log
+transcript.txt
+messages*.txt
+*.Results.txt
+
+# exports and diagnostic bundles (can contain data)
+*.tsv
+*.csv
+*.sqlplan
+*.zip
+plan_*.html
+SP_Charts_*.png
+SP_Charts_*.jpg
+
+# saved runs and parameter values, if copied here
+history/
+paramsets.json*
+theme.txt
+
+# local settings and editor files
+.env
+*.bak
+.vscode/
+Thumbs.db
