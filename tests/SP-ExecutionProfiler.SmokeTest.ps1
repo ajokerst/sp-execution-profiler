@@ -607,3 +607,4 @@ Add-SmokeLine ("Smoke test finished {0}: {1} failure(s). Temp folder: {2}" -f (G
 try { Stop-Transcript | Out-Null } catch {}
 $script:SmokeResults | Set-Content -Path $resultPath -Encoding UTF8
 Write-Host "Results written to $resultPath"
+exit [int]($script:SmokeFailCount -gt 0)

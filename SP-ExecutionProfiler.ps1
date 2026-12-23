@@ -4752,10 +4752,24 @@ function Set-AppTheme {
     }
 }
 
+function Add-DisabledLook {
+    # A flat button keeps its fill when disabled, which leaves dark text on a dark fill.
+    param([System.Windows.Forms.Button]$Button)
+    $state = @{ Back = $Button.BackColor }
+    $apply = {
+        if ($Button.Enabled) { $Button.BackColor = $state.Back }
+        else { $state.Back = $Button.BackColor; $Button.BackColor = [System.Drawing.Color]::FromArgb(214, 214, 214) }
+    }.GetNewClosure()
+    $Button.Add_EnabledChanged($apply)
+    if (-not $Button.Enabled) { & $apply }
+}
+
 function Build-Form {
     $form = New-Object System.Windows.Forms.Form
     $form.Text = 'SQL Server SP Execution Profiler'
-    $form.Size = New-Object System.Drawing.Size(1650, 1100)
+    # Keep the window inside the screen, above the taskbar.
+    $area = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+    $form.Size = New-Object System.Drawing.Size([Math]::Min(1650, $area.Width), [Math]::Min(1100, $area.Height))
     $form.MinimumSize = New-Object System.Drawing.Size(1400, 900)
     $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
     $form.AutoScaleMode = [System.Windows.Forms.AutoScaleMode]::Font
@@ -5049,6 +5063,7 @@ function Build-Form {
     $script:btnRunProfile.BackColor = [System.Drawing.Color]::FromArgb(22, 128, 61)
     $script:btnRunProfile.ForeColor = [System.Drawing.Color]::White
     $script:btnRunProfile.Enabled = $false
+    Add-DisabledLook $script:btnRunProfile
     $script:btnRunProfile.Add_Click({ btnRunProfile_Click })
     [void]$grp6.Controls.Add($script:btnRunProfile)
     $script:btnStopProfile = New-Object System.Windows.Forms.Button
@@ -5059,6 +5074,7 @@ function Build-Form {
     $script:btnStopProfile.BackColor = [System.Drawing.Color]::FromArgb(239, 68, 68)
     $script:btnStopProfile.ForeColor = [System.Drawing.Color]::White
     $script:btnStopProfile.Enabled = $false
+    Add-DisabledLook $script:btnStopProfile
     $script:btnStopProfile.Add_Click({ btnStopProfile_Click })
     [void]$grp6.Controls.Add($script:btnStopProfile)
     $script:progressBar = New-Object System.Windows.Forms.ProgressBar

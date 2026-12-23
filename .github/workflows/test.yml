@@ -1,0 +1,23 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Azure modules
+        shell: powershell
+        run: |
+          Install-PackageProvider NuGet -Force -Scope CurrentUser | Out-Null
+          Install-Module Az.Accounts, Az.Sql -Force -Scope CurrentUser -AllowClobber
+      - name: Smoke test in Windows PowerShell 5.1
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\SP-ExecutionProfiler.SmokeTest.ps1

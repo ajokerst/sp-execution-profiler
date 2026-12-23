@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-23
+
+- Run Profile and Stop are readable while they are turned off.
+- The window opens inside the screen, above the taskbar.
+
 ## 1.0.0 - 2026-12-23
 
 First public version.
