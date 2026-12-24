@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 - 2026-12-24
 
 - Times over an hour no longer show one hour too many (1 h 30 min appeared as 02:30:00).
 - Added a test that profiles procedures on a real SQL Server.

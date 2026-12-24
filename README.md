@@ -4,6 +4,12 @@ A Windows desktop tool that runs a stored procedure in Azure SQL Database with S
 
 **The procedure really runs.** Anything it inserts, updates, deletes or sends outside the database happens, unless rollback mode undoes it, and rollback mode has limits (see [Safety notes](#safety-notes)). Try it against a development or test database first.
 
+![Plan rows of a sample procedure, with a misestimate, a sort warning and a key lookup highlighted](docs/screenshots/results.png)
+
+![Cost per statement, and estimated against actual rows](docs/screenshots/cost.png)
+
+*Sample data.*
+
 ## Requirements
 
 - Windows with Windows PowerShell 5.1 (`powershell.exe`). The charts use .NET Framework WinForms charting, which PowerShell 7 does not have.
