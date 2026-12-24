@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a test that profiles procedures on a real SQL Server.
+
 ## 1.0.1 - 2026-12-23
 
 - Run Profile and Stop are readable while they are turned off.

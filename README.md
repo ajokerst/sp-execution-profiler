@@ -236,6 +236,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\SP-ExecutionProf
 
 Results are written to `tests\SP-ExecutionProfiler.SmokeTest.Results.txt`. It loads your saved theme setting and creates the usual folders, but saves test history and parameter values to a temporary folder.
 
+`tests/Test-WithSqlServer.ps1` profiles procedures on a real SQL Server and checks rollback mode, live progress, Stop and Kill. It creates and drops a database named `ProfilerTest`, so only use a throwaway server. Both tests run on GitHub after every push. Signing in to Azure and running against Azure SQL have not been tested.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

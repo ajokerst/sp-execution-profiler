@@ -21,3 +21,18 @@ jobs:
       - name: Smoke test in Windows PowerShell 5.1
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\SP-ExecutionProfiler.SmokeTest.ps1
+
+  sql-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start a throwaway SQL Server
+        run: |
+          password="Aa1-$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          echo "MSSQL_SA_PASSWORD=$password" >> "$GITHUB_ENV"
+          docker run -d --name sql -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$password" mcr.microsoft.com/mssql/server:2022-latest
+          for i in $(seq 60); do docker logs sql 2>&1 | grep -q "Recovery is complete" && exit 0; sleep 2; done
+          docker logs sql; exit 1
+      - run: pwsh -NoProfile -File ./tests/Test-WithSqlServer.ps1
