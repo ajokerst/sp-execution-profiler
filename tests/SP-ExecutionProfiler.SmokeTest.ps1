@@ -162,6 +162,13 @@ Invoke-SmokeStep 'Build-Form, show window, splitter setup (Form.Shown)' {
     }
 }
 
+Invoke-SmokeStep 'durations' {
+    foreach ($case in @(@(-5, '00:00'), @(59999, '00:59'), @(3600000, '01:00:00'), @(5400000, '01:30:00'), @(5999000, '01:39:59'), @(93600000, '26:00:00'))) {
+        $text = Format-Duration $case[0]
+        Assert-Smoke ($text -eq $case[1]) "$($case[0]) ms is shown as $text, not $($case[1])"
+    }
+}
+
 Invoke-SmokeStep 'status strip and selection lock' {
     $script:State.Subscription = $fakeSub; $script:State.Server = $fakeServer; $script:State.Database = $fakeDb
     Update-StatusStrip

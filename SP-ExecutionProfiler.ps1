@@ -377,7 +377,7 @@ function Format-Duration {
     if ($Milliseconds -lt 0) { $Milliseconds = 0 }
     $ts = [TimeSpan]::FromMilliseconds($Milliseconds)
     if ($ts.TotalHours -ge 1) {
-        return ('{0:00}:{1:00}:{2:00}' -f [int]$ts.TotalHours, $ts.Minutes, $ts.Seconds)
+        return ('{0:00}:{1:00}:{2:00}' -f [int][Math]::Floor($ts.TotalHours), $ts.Minutes, $ts.Seconds)
     }
     return ('{0:00}:{1:00}' -f $ts.Minutes, $ts.Seconds)
 }
